@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZPSSQ4CXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7ZPSSQ4CXY');
+</script>
+<!-- Leadfeeder -->
+<script>
+(function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));};
+(function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('lYNOR8x9peq7WQJZ');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDN Platform Redesign — Mike Fortier Jr.</title>
+  <meta name="description" content="Rethinking how the world's largest CDN customers configure their delivery, from the ground up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Jost:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mikefjr.com/work/cdn-redesign.html">
+  <meta property="og:title" content="CDN Platform Redesign — Mike Fortier Jr.">
+  <meta property="og:description" content="A ground-up redesign of Akamai's flagship CDN configuration platform, rethought from the object model up.">
+  <meta property="og:image" content="https://mikefjr.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CDN Platform Redesign — Mike Fortier Jr.">
+  <meta name="twitter:description" content="A ground-up redesign of Akamai's flagship CDN configuration platform, rethought from the object model up.">
+  <meta name="twitter:image" content="https://mikefjr.com/images/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-header-logo"><svg viewBox="0 0 157 98" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M87.0949 5.1445C88.862 5.26993 90.629 5.1445 92.3961 5.39536C92.901 6.0225 93.1534 7.02592 92.901 7.90392C92.3961 11.5413 92.5223 15.3042 92.5223 19.067C92.5223 20.0705 92.3961 21.1993 92.2699 22.2027C92.0174 24.4604 92.3961 26.5927 92.3961 28.725C92.2699 36.8778 92.5223 45.0307 92.2699 53.1835C92.1437 56.1938 92.2699 59.2041 92.2699 62.2143C92.3961 67.7332 92.3961 73.252 92.2699 78.7709C92.1437 81.5303 92.3961 84.4151 92.3961 87.1746C92.5223 88.9305 92.3961 90.6865 92.1437 92.3171C91.5126 92.8188 90.629 92.9443 89.8717 92.8188C86.0851 92.568 82.2985 92.4425 78.512 92.568C77.6284 92.568 76.7449 92.568 75.9876 92.568C75.2303 92.568 74.7254 92.0662 74.7254 91.4391C74.5992 91.0628 74.5992 90.6865 74.5992 90.4357C74.4729 85.6694 74.4729 80.9031 74.7254 76.1369C74.7254 72.7503 74.8516 69.2383 74.7254 65.8518C74.7254 62.4652 74.7254 58.9532 74.8516 55.5666C74.9778 54.0615 74.8516 52.5564 74.7254 51.1767C74.0943 51.1767 74.0943 51.5529 73.9681 51.9292C71.1912 59.0786 68.2882 66.1026 65.3851 73.1266C63.6181 77.5166 61.7248 81.9066 59.9577 86.2966C59.2004 88.0526 58.5693 89.934 57.6858 91.8154C57.4333 92.568 56.5498 93.0697 55.6662 92.9443C54.9089 92.9443 54.1516 93.0697 53.2681 92.9443C49.9864 92.8188 46.5785 92.8188 43.2968 92.9443C42.7919 92.9443 42.287 92.8188 41.7821 92.9443C40.015 93.1951 39.2577 92.3171 38.6266 90.812C36.4809 84.7914 33.7041 79.0217 31.5583 73.0012C29.7913 67.7332 27.7718 62.4652 25.7523 57.1972C25.1212 55.6921 24.4901 54.1869 23.7327 52.5564C23.6065 52.3055 23.6065 52.0547 23.2279 51.9292C23.1017 53.8106 23.1017 55.5666 23.2279 57.3226C23.2279 60.5838 22.9754 63.8449 23.1017 67.2315C23.1017 73.8792 23.2279 80.5269 23.3541 87.1746C23.3541 88.6797 23.2279 90.0594 23.2279 91.5645C23.2279 92.6934 22.9754 92.9443 21.7132 92.8188C16.9169 92.1917 11.9943 92.4425 7.19801 92.4425C6.69313 92.568 6.18826 92.4425 5.8096 92.3171C5.43094 91.5645 5.30472 90.812 5.30472 90.0594C5.30472 83.2863 5.05228 76.5132 5.30472 69.74C5.68338 59.3295 5.43094 48.7935 5.55716 38.383C5.55716 34.2438 5.1785 30.2301 5.05228 26.091C4.79984 20.823 5.55716 15.555 5.30472 10.2871C5.30472 8.78192 5.30472 7.27678 5.30472 5.64621C5.8096 5.1445 6.44069 5.26993 7.19801 5.26993C11.4895 5.26993 15.9071 5.26993 20.3248 5.26993C20.7035 5.26993 21.0821 5.26993 21.4608 5.26993C22.9754 5.1445 23.2279 5.26993 23.7327 6.64964C25.7523 12.4193 28.1504 17.9382 30.2962 23.5824C31.5583 26.7182 32.9468 29.9793 34.3352 33.2404C35.5974 35.8744 36.7333 38.6338 37.6169 41.5187C38.3742 44.1527 39.6364 46.5358 40.6461 49.0444C42.4132 53.5598 44.0541 57.9498 46.0736 62.3398C46.8309 64.0958 47.5882 65.8518 48.2193 67.7332C48.3455 67.984 48.4717 68.1095 48.598 68.3603C49.2291 67.6078 49.7339 66.8552 49.9864 65.9772C51.1224 63.2178 52.1321 60.3329 53.2681 57.5735C55.7925 51.1767 58.5693 45.0307 61.2199 38.7593C62.7345 35.3727 64.1229 32.1116 65.3851 28.725C67.026 23.8333 69.1717 19.1925 71.1912 14.4262C72.201 11.6668 73.5894 9.03278 74.5992 6.27335C74.8516 5.39536 75.6089 4.89365 76.4924 5.01907C80.0266 5.1445 83.5607 4.89365 87.0949 5.1445Z" fill="currentColor"/><path d="M147.324 5.13637C148.717 4.88618 150.11 5.01128 151.503 5.26146C151.882 11.391 152.262 17.3954 151.756 23.3998C151.376 23.5249 151.123 23.7751 150.996 23.65C148.843 23.2747 146.691 23.65 144.538 23.5249C142.259 23.3998 139.853 23.2747 137.574 23.2747C133.648 23.2747 129.849 23.3998 125.924 23.65C123.645 23.65 121.365 23.65 119.086 23.5249C118.2 23.3998 117.187 23.3998 116.3 23.65C115.921 24.9009 116.047 38.4108 116.427 40.037C117.313 40.4123 118.073 40.5374 118.96 40.4123C122.885 40.5374 126.81 40.5374 130.609 40.2872C130.989 40.2872 131.369 40.2872 131.875 40.2872C134.155 40.4123 136.434 40.4123 138.84 40.2872C140.613 40.1621 142.385 40.4123 144.158 40.4123C146.311 40.4123 148.59 40.4123 150.616 40.4123C151.123 40.9127 151.376 41.7883 151.249 42.5389C151.376 47.0422 151.249 51.5455 151.249 56.0488C151.249 57.0495 150.869 57.4248 149.856 57.4248C148.717 57.5499 147.451 57.5499 146.311 57.5499C140.106 57.5499 134.028 57.675 127.823 57.5499C124.911 57.5499 121.872 57.9252 118.96 58.0503C118.073 57.9252 117.313 57.9252 116.427 58.0503C115.794 58.6757 116.047 59.5514 116.047 60.1768C115.794 65.1805 116.174 70.1842 116.047 75.0628C116.047 78.5653 115.921 82.193 115.921 85.6956C115.921 87.3218 116.047 88.948 116.047 90.5742C116.047 92.3255 115.794 92.5757 114.148 92.7007C112.122 92.9509 110.222 93.076 108.323 92.9509C105.411 92.8258 102.371 92.7007 99.4591 92.8258C99.0792 92.9509 98.8259 92.8258 98.5727 92.7007C97.9395 91.5749 97.9395 90.4491 98.0662 89.3233C98.0662 83.6941 98.3194 78.1901 98.3194 72.686C98.446 67.3071 98.446 61.9281 98.446 56.5492C98.446 51.7957 98.3194 47.1673 98.446 42.5389C98.5727 38.661 98.3194 34.7832 98.3194 31.0304C98.3194 26.1518 98.5727 21.2732 98.3194 16.2696C98.0662 13.0172 98.5727 9.76478 98.3194 6.38729C98.3194 6.13711 98.3194 5.76183 98.5727 5.51164C99.0792 5.13637 99.8389 5.26146 100.472 5.26146C105.917 5.01128 111.362 5.51164 116.68 5.26146C121.112 5.13637 125.418 5.63674 129.723 5.38655C135.548 5.26146 141.499 5.51164 147.324 5.13637Z" fill="currentColor"/><path d="M134 66.9769C134 68.1208 133.964 79.4233 133.964 80.5671C133.964 81.5521 133.928 82.5689 133.928 83.5539C133.964 84.7613 134 85.9688 134 87.1444C134 87.9705 133.964 88.8284 133.785 89.6228C133.318 91.6564 131.486 92.9591 129.367 92.9908C127.751 93.0226 126.099 92.9591 124.483 92.9908C123.621 93.0226 122.724 92.8637 121.934 92.546C120.102 91.847 119.061 90.6396 119.025 88.8602C118.989 88.2247 118.989 87.5892 119.061 86.9538C119.132 86.1276 119 86.9702 119 86.1441C119 85.7628 119.072 85.6675 119.503 85.6675C120.616 85.6675 121.729 85.6357 122.843 85.6357C123.238 85.6675 123.597 85.5404 123.956 85.6039C124.171 85.731 124.171 85.9535 124.171 86.1441C124.207 87.2244 124.232 86.636 124.268 87.6846C124.304 88.3201 124.519 88.5107 125.237 88.5107C125.74 88.5425 126.279 88.5107 126.782 88.5107C127.141 88.5107 127.536 88.4789 127.895 88.4789C128.218 88.4472 128.505 88.3201 128.649 88.0659C128.936 87.621 129.08 87.0809 129.008 86.5725C128.972 85.8417 128.901 85.0791 128.901 84.3483C128.901 82.8867 128.865 81.425 128.972 79.9634C129.008 79.042 128.936 67.8984 128.972 66.9452C129.008 65.1976 128.936 63.7133 129.044 61.9975C129.044 61.775 129.044 61.5844 129.008 61.3938C128.972 61.1078 129.044 61.0125 129.367 61.0125C130.014 60.9807 130.696 61.0125 131.343 61.076C132.025 61.1396 132.671 61.1078 133.318 61.1078C133.569 61.076 133.785 61.1396 134 61.2349C134 61.4891 134 61.775 134 62.061C134 63.7768 134 65.2611 134 66.9769Z" fill="currentColor"/><path d="M151.984 84.556C152.02 85.562 151.984 86.5681 151.984 87.5741C151.984 88.6775 151.984 89.7484 151.984 90.8194C151.984 91.5009 151.949 92.1499 151.913 92.799C151.77 92.9288 151.556 92.9613 151.342 92.9613C150.558 92.9937 149.774 92.9613 148.989 92.9288C148.49 92.8964 147.955 92.8964 147.456 92.8964C147.278 92.8964 147.135 92.8964 146.993 92.8315C146.886 92.7341 146.886 92.6043 146.886 92.5069C146.993 91.3711 146.815 90.2677 146.815 89.1318C146.815 88.5152 146.815 87.8662 146.779 87.2496C146.743 86.1137 146.102 85.0752 145.068 84.4262C144.604 84.1666 144.069 84.0043 143.535 83.9719C143.071 83.9719 142.643 84.0043 142.18 84.0692C142.037 87.0224 142.322 89.9432 142.073 92.8315C141.93 92.8964 141.752 92.9288 141.574 92.8964C140.183 92.8639 138.793 92.8964 137.402 92.9937C137.26 93.0262 137.117 92.9288 137.082 92.799C137.046 92.6692 137.01 92.5069 137.01 92.3447C137.046 91.9877 136.975 91.6307 137.01 91.2737C137.117 89.4239 137.082 87.5417 137.117 85.6918C137.117 84.556 137.082 83.4202 137.046 82.2519C136.975 81.2458 137.01 80.2074 137.046 79.1689C137.082 78.747 137.046 78.3251 137.082 77.9032C137.189 76.4428 137.153 65.3811 137.189 63.9207C137.189 63.2392 137.153 62.5902 137.153 61.9087C137.117 61.6491 137.189 61.357 137.296 61.1298C137.688 61.0974 138.116 61.0974 138.508 61.0974C140.112 61 141.716 61.0974 143.356 61.0325C144.747 61 146.102 61.0325 147.492 61C147.92 61 148.312 61.0649 148.704 61.1947C150.558 61.8113 151.556 63.077 151.842 64.797C151.984 65.7056 152.02 76.2806 151.913 77.1893C151.877 77.7734 151.877 78.39 151.949 78.9741C152.02 79.7206 151.699 80.467 151.093 80.9862C150.736 81.2783 150.38 81.5379 149.988 81.7975C150.202 81.9273 150.415 82.0572 150.629 82.187C151.449 82.7387 151.949 83.6149 151.984 84.556ZM147.1 78.1628C147.1 77.5462 147.064 67.3283 147.029 66.7441C146.993 66.4196 146.779 66.1275 146.494 65.9653C146.173 65.7705 145.745 65.6407 145.353 65.6083C144.426 65.5434 143.499 65.5109 142.572 65.5434C142.429 65.5109 142.287 65.5434 142.18 65.6083C142.037 67.0038 142.18 78.033 142.109 79.4285C142.18 79.4285 142.251 79.4609 142.287 79.4934C143.428 79.5258 144.569 79.5258 145.709 79.4934C146.601 79.4285 147.064 78.9742 147.1 78.1628Z" fill="currentColor"/></svg></a>
+      <nav class="site-header-links">
+        <a href="mailto:mikefjr@gmail.com">mikefjr@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mike-fortier-2706a54/" target="_blank">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="container">
+    <section class="cs-hero">
+      <p style="font-family: var(--font-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px;">Systems &amp; Platform Design</p>
+      <h1 class="cs-title">CDN Platform Redesign</h1>
+      <p class="cs-summary-lead">A ground-up redesign of Akamai's flagship CDN configuration platform, rethought from the object model up.</p>
+      <div class="cs-summary-grid">
+        <div class="cs-summary-item">
+          <span class="cs-summary-label">Role</span>
+          <span class="cs-summary-value">Design lead and primary designer, vision through execution</span>
+        </div>
+        <div class="cs-summary-item">
+          <span class="cs-summary-label">Surfaces</span>
+          <span class="cs-summary-value">UI, API, infrastructure-as-code</span>
+        </div>
+        <div class="cs-summary-item">
+          <span class="cs-summary-label">Team</span>
+          <span class="cs-summary-value">Cross-functional with research, technical writing, and engineering</span>
+        </div>
+        <div class="cs-summary-item">
+          <span class="cs-summary-label">Impact</span>
+          <span class="cs-summary-value">Road show satisfaction moved 35% &#8594; 88% positive across 20 enterprise accounts, negative sentiment to zero</span>
+        </div>
+      </div>
+      <div class="nda-callout" style="margin-top: 24px; margin-bottom: 0;">
+        <p>This product is currently unreleased. The screenshots and working prototype shown here are shared with permission. I'm happy to walk through the full design and process in conversation.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hero image -->
+  <div class="container-wide">
+    <div class="cs-image-wrap cs-hero-image fade-in">
+      <div class="browser-frame cs-hero-browser">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-address">delivery-manager.akamai.com</div>
+        </div>
+        <div class="browser-viewport">
+          <img src="../images/cdn-env-detail.jpg" alt="Delivery Manager environment detail view">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Problem -->
+  <div class="container">
+    <section class="prose-section fade-in">
+      <h2 class="prose-section-header">The problem</h2>
+      <div class="prose">
+        <p>Property Manager (being redesigned as Delivery Manager) is the core of Akamai's delivery platform. It's where customers configure how their traffic is served through the Akamai edge network, and it serves as the backbone that most other Akamai products connect into. Security, media delivery, performance optimization. All of it hooks back into a delivery configuration.</p>
+        <p>The user base is extraordinarily broad. On one end, a small business setting up a website. On the other, billion dollar corporations pushing terabytes of data, some of whom hire people whose entire job is to be an expert in Akamai. Internal professional services teams also manage configurations on behalf of massive clients. The range of technical ability across that user base is enormous.</p>
+        <p>The product had been built by dozens of teams over more than a decade, none with a holistic view of the experience. It was powerful, and nobody else could do what it did, so that power carried it for a long time. But it was a monolith, overstuffed and disjointed, with no opinion about how anything should be done. An everything tool built on an everything architecture. Almost no single person, even internally, knew how to use all of it.</p>
+        <p>Over time, the competitive landscape shifted. Newer platforms were gaining ground, and the gap between what we offered technically and what we offered experientially was becoming harder to justify. The project was greenlit as a ground-up redesign.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container"><hr class="tier-divider"></div>
+
+  <!-- The prototype -->
+  <div class="container">
+    <section class="prose-section fade-in" style="margin-bottom: 40px;">
+      <h2 class="prose-section-header">The prototype</h2>
+      <div class="prose">
+        <p>The result of that redesign is easier to show than to describe. What follows is the live, working prototype of Delivery Manager. It's built for people who configure CDN delivery for a living, so parts of it will read as opaque to anyone outside that world. The rest of the case study explains the thinking behind what you're seeing.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container-proto">
+    <div class="cs-proto-section fade-in">
+      <div class="browser-frame cs-hero-browser">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-address">delivery-manager.akamai.com</div>
+          <div class="browser-live"><span class="browser-live-dot"></span>Live prototype</div>
+        </div>
+        <div class="browser-viewport cs-proto-viewport" id="cdnProtoViewport">
+          <iframe id="cdnProtoFrame" src="https://delivery-manager-mf.lovable.app" title="Delivery Manager working prototype" loading="lazy"></iframe>
+        </div>
+      </div>
+      <p class="cs-proto-caption">Click in and explore, or <a href="https://delivery-manager-mf.lovable.app" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+  </div>
+
+  <div class="container"><hr class="tier-divider"></div>
+
+  <!-- My Role -->
+  <div class="container">
+    <section class="prose-section fade-in">
+      <h2 class="prose-section-header">My role</h2>
+      <div class="prose">
+        <p>I led the UX design for this project from its earliest stages. It was a large, cross-functional effort that touched product, engineering, architecture, and UX simultaneously, and I was the primary point of continuity on the design side throughout. Researchers, tech writers, and junior designers contributed across phases as the team composition shifted. I held the design vision, drove the major decisions, and did the majority of the design work myself from start to finish.</p>
+        <p>Day to day, my work split between hands-on design and cross-functional coordination. A significant amount of my time went into working through concepts with product and engineering, demoing progress to stakeholders, and presenting to large customers who needed to see that the experience they'd been asking for was actively being built. I built the prototype using an AI-assisted development tool, which made it possible to put a working, interactive version of the design in front of people early and often.</p>
+        <p>The work included a new object model, a rebuilt API, and a new Terraform provider alongside the interface itself. My design decisions at the interface level were inseparable from structural decisions about how the product worked underneath.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="container"><hr class="tier-divider"></div>
+
+  <!-- The System -->
+  <div class="container">
+    <section class="prose-section fade-in">
+      <h2 class="prose-section-header">The system</h2>
+      <div class="prose">
+        <p>The first thing we redesigned wasn't the interface, but the object model underneath it.</p>
+        <p>The existing product was built around a single monolithic object called a property. A property contained everything: rules, hostnames, origin servers, variables. All of it bundled together, versioned together, deployed together. If you wanted to change one rule, you pushed the entire configuration. Giving someone access to manage hostnames meant giving them access to everything. Reusing a piece of configuration somewhere else meant rebuilding it from scratch.</p>
+        <p>That architecture drove almost every usability problem in the product, and it had nothing to do with visuals or interaction patterns.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Object model diagram -->
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 12px;">
+      <div style="padding: 32px 24px;">
+        <svg width="100%" viewBox="0 0 680 1010" style="font-family: 'Jost', sans-serif; display: block;">
+          <defs>
+            <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <text font-weight="600" font-size="15" fill="#2C2520" x="40" y="28">Before</text>
+
+          <rect x="40" y="44" width="600" height="340" rx="16" fill="none" stroke="#8C7A6B" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text font-weight="500" font-size="12" fill="#8C7A6B" x="56" y="64">Account</text>
+
+          <rect x="200" y="90" width="224" height="200" rx="10" fill="#E2DDD6" stroke="#8C7A6B" stroke-width="1.5"/>
+          <rect x="196" y="86" width="224" height="200" rx="10" fill="#E5E0D9" stroke="#8C7A6B" stroke-width="1.5"/>
+          <rect x="192" y="82" width="224" height="200" rx="10" fill="#EDE7E0" stroke="#8C7A6B" stroke-width="2.5"/>
+          <text font-weight="600" font-size="14" fill="#2C2520" x="304" y="104" text-anchor="middle">Properties</text>
+          <text font-size="11" fill="#8C7A6B" x="304" y="118" text-anchor="middle">Everything in one object</text>
+
+          <rect x="210" y="132" width="184" height="28" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-weight="500" font-size="12" fill="#4A3F38" x="302" y="150" text-anchor="middle">Rules</text>
+          <rect x="210" y="166" width="184" height="28" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-weight="500" font-size="12" fill="#4A3F38" x="302" y="184" text-anchor="middle">Hostnames</text>
+          <rect x="210" y="200" width="184" height="28" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-weight="500" font-size="12" fill="#4A3F38" x="302" y="218" text-anchor="middle">Origin</text>
+          <rect x="210" y="234" width="184" height="28" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-weight="500" font-size="12" fill="#4A3F38" x="302" y="252" text-anchor="middle">Variables</text>
+
+          <text font-size="11" fill="#8C7A6B" x="250" y="310" text-anchor="middle">Push everything to</text>
+          <line x1="250" y1="316" x2="250" y2="332" stroke="#8C7A6B" stroke-width="2" marker-end="url(#arr-k)"/>
+          <text font-size="11" fill="#8C7A6B" x="370" y="310" text-anchor="middle">Push everything to</text>
+          <line x1="370" y1="316" x2="370" y2="332" stroke="#8C7A6B" stroke-width="2" marker-end="url(#arr-k)"/>
+
+          <rect x="202" y="336" width="96" height="26" rx="5" fill="#EDE7E0" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-size="12" fill="#4A3F38" x="250" y="353" text-anchor="middle">Staging</text>
+          <rect x="322" y="336" width="96" height="26" rx="5" fill="#EDE7E0" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-size="12" fill="#4A3F38" x="370" y="353" text-anchor="middle">Production</text>
+
+          <line x1="0" y1="416" x2="680" y2="416" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="4 3" opacity="0.3"/>
+
+          <text font-weight="600" font-size="15" fill="#2C2520" x="40" y="452">After</text>
+
+          <rect x="40" y="468" width="600" height="510" rx="16" fill="none" stroke="#8C7A6B" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text font-weight="500" font-size="12" fill="#8C7A6B" x="56" y="488">Account</text>
+
+          <rect x="424" y="500" width="196" height="36" rx="6" fill="#EDE7E0" stroke="#8C7A6B" stroke-width="2"/>
+          <text font-weight="500" font-size="12" fill="#4A3F38" x="522" y="522" text-anchor="middle">Origins</text>
+          <line x1="424" y1="518" x2="398" y2="518" stroke="#8C7A6B" stroke-width="2" marker-end="url(#arr-k)"/>
+
+          <rect x="424" y="550" width="196" height="36" rx="6" fill="#EDE7E0" stroke="#C4643A" stroke-width="2"/>
+          <text font-weight="500" font-size="12" fill="#712B13" x="522" y="572" text-anchor="middle">Shared rule sets</text>
+          <line x1="424" y1="568" x2="398" y2="568" stroke="#C4643A" stroke-width="2" marker-end="url(#arr-k)"/>
+
+          <rect x="424" y="600" width="196" height="36" rx="6" fill="#EDE7E0" stroke="#C4643A" stroke-width="2"/>
+          <text font-weight="500" font-size="12" fill="#712B13" x="522" y="622" text-anchor="middle">Account default rule sets</text>
+          <line x1="424" y1="618" x2="398" y2="618" stroke="#C4643A" stroke-width="2" marker-end="url(#arr-k)"/>
+
+          <rect x="424" y="650" width="196" height="36" rx="6" fill="#EDE7E0" stroke="#C4643A" stroke-width="2"/>
+          <text font-weight="500" font-size="12" fill="#712B13" x="522" y="672" text-anchor="middle">Platform rule sets</text>
+          <line x1="424" y1="668" x2="398" y2="668" stroke="#C4643A" stroke-width="2" marker-end="url(#arr-k)"/>
+
+          <text font-size="11" fill="#8C7A6B" x="522" y="720" text-anchor="middle">Shared across all</text>
+          <text font-size="11" fill="#8C7A6B" x="522" y="734" text-anchor="middle">workspaces and environments</text>
+
+          <rect x="76" y="504" width="316" height="450" rx="10" fill="#E0DDEA" stroke="#534AB7" stroke-width="1.5"/>
+          <rect x="72" y="500" width="316" height="450" rx="10" fill="#E5E2EE" stroke="#534AB7" stroke-width="1.5"/>
+          <rect x="68" y="496" width="316" height="450" rx="10" fill="#EDE7E0" stroke="#534AB7" stroke-width="2.5"/>
+          <text font-weight="600" font-size="14" fill="#3C3489" x="226" y="518" text-anchor="middle">Workspaces</text>
+
+          <rect x="88" y="534" width="276" height="28" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="1.5"/>
+          <text font-size="12" fill="#4A3F38" x="226" y="552" text-anchor="middle">Variables (define)</text>
+
+          <rect x="92" y="578" width="158" height="34" rx="5" fill="#E5E0D9" stroke="#8C7A6B" stroke-width="1"/>
+          <rect x="90" y="576" width="158" height="34" rx="5" fill="#E8E3DC" stroke="#8C7A6B" stroke-width="1"/>
+          <rect x="88" y="574" width="158" height="34" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="2"/>
+          <text font-weight="500" font-size="11" fill="#4A3F38" x="167" y="595" text-anchor="middle">Hostname sets</text>
+
+          <rect x="262" y="578" width="104" height="34" rx="5" fill="#E5E0D9" stroke="#8C7A6B" stroke-width="1"/>
+          <rect x="260" y="576" width="104" height="34" rx="5" fill="#E8E3DC" stroke="#8C7A6B" stroke-width="1"/>
+          <rect x="258" y="574" width="104" height="34" rx="5" fill="#F5F0EB" stroke="#8C7A6B" stroke-width="2"/>
+          <text font-weight="500" font-size="11" fill="#4A3F38" x="310" y="595" text-anchor="middle">Hostname sets</text>
+
+          <line x1="110" y1="614" x2="110" y2="696" stroke="#C4643A" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-k)"/>
+          <text font-size="10" font-weight="500" fill="#C4643A" x="120" y="650" text-anchor="start">Route</text>
+          <text font-size="10" font-weight="500" fill="#C4643A" x="120" y="662" text-anchor="start">(hostname)</text>
+
+          <line x1="216" y1="614" x2="216" y2="696" stroke="#C4643A" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-k)"/>
+          <text font-size="10" font-weight="500" fill="#C4643A" x="226" y="650" text-anchor="start">Route</text>
+          <text font-size="10" font-weight="500" fill="#C4643A" x="226" y="662" text-anchor="start">(header)</text>
+
+          <line x1="310" y1="614" x2="310" y2="696" stroke="#C4643A" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-k)"/>
+          <text font-size="10" font-weight="500" fill="#C4643A" x="320" y="656" text-anchor="start">Route</text>
+
+          <!-- Prod -->
+          <rect x="88" y="700" width="76" height="140" rx="6" fill="#F5F0EB" stroke="#534AB7" stroke-width="2.5"/>
+          <text font-size="8" fill="#8C7A6B" x="126" y="714" text-anchor="middle">Environment</text>
+          <text font-weight="500" font-size="12" fill="#3C3489" x="126" y="728" text-anchor="middle">Prod</text>
+          <rect x="95" y="734" width="62" height="24" rx="3" fill="#F5F0EB" stroke="#534AB7" stroke-width="0.75"/>
+          <text font-size="8" fill="#3C3489" x="126" y="743" text-anchor="middle">Variables</text>
+          <text font-size="8" fill="#3C3489" x="126" y="752" text-anchor="middle">(set and use)</text>
+          <rect x="101" y="768" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#534AB7" stroke-width="0.75"/>
+          <rect x="99" y="766" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#534AB7" stroke-width="1.5"/>
+          <text font-size="9" fill="#3C3489" x="124" y="782" text-anchor="middle">Rule set</text>
+          <rect x="107" y="794" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#534AB7" stroke-width="0.75"/>
+          <rect x="105" y="792" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#534AB7" stroke-width="0.75"/>
+          <text font-size="8" fill="#3C3489" x="123" y="802" text-anchor="middle">Rules</text>
+
+          <!-- Devs -->
+          <rect x="190" y="708" width="76" height="140" rx="6" fill="#EDE7E0" stroke="#0F6E56" stroke-width="1.5"/>
+          <rect x="187" y="704" width="76" height="140" rx="6" fill="#F0EBE5" stroke="#0F6E56" stroke-width="1.5"/>
+          <rect x="184" y="700" width="76" height="140" rx="6" fill="#F5F0EB" stroke="#0F6E56" stroke-width="2.5"/>
+          <text font-size="8" fill="#8C7A6B" x="222" y="714" text-anchor="middle">Environment</text>
+          <text font-weight="500" font-size="12" fill="#04342C" x="222" y="728" text-anchor="middle">Devs</text>
+          <rect x="191" y="734" width="62" height="24" rx="3" fill="#F5F0EB" stroke="#0F6E56" stroke-width="0.75"/>
+          <text font-size="8" fill="#04342C" x="222" y="743" text-anchor="middle">Variables</text>
+          <text font-size="8" fill="#04342C" x="222" y="752" text-anchor="middle">(set and use)</text>
+          <rect x="197" y="768" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#0F6E56" stroke-width="0.75"/>
+          <rect x="195" y="766" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#0F6E56" stroke-width="1.5"/>
+          <text font-size="9" fill="#04342C" x="220" y="782" text-anchor="middle">Rule set</text>
+          <rect x="203" y="794" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#0F6E56" stroke-width="0.75"/>
+          <rect x="201" y="792" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#0F6E56" stroke-width="0.75"/>
+          <text font-size="8" fill="#04342C" x="219" y="802" text-anchor="middle">Rules</text>
+
+          <!-- Test -->
+          <rect x="284" y="700" width="76" height="140" rx="6" fill="#F5F0EB" stroke="#BA7517" stroke-width="2.5"/>
+          <text font-size="8" fill="#8C7A6B" x="322" y="714" text-anchor="middle">Environment</text>
+          <text font-weight="500" font-size="12" fill="#633806" x="322" y="728" text-anchor="middle">Test</text>
+          <rect x="291" y="734" width="62" height="24" rx="3" fill="#F5F0EB" stroke="#BA7517" stroke-width="0.75"/>
+          <text font-size="8" fill="#633806" x="322" y="743" text-anchor="middle">Variables</text>
+          <text font-size="8" fill="#633806" x="322" y="752" text-anchor="middle">(set and use)</text>
+          <rect x="297" y="768" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#BA7517" stroke-width="0.75"/>
+          <rect x="295" y="766" width="50" height="48" rx="4" fill="#F5F0EB" stroke="#BA7517" stroke-width="1.5"/>
+          <text font-size="9" fill="#633806" x="320" y="782" text-anchor="middle">Rule set</text>
+          <rect x="303" y="794" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#BA7517" stroke-width="0.75"/>
+          <rect x="301" y="792" width="36" height="14" rx="3" fill="#F5F0EB" stroke="#BA7517" stroke-width="0.75"/>
+          <text font-size="8" fill="#633806" x="319" y="802" text-anchor="middle">Rules</text>
+
+          <text font-size="11" fill="#8C7A6B" x="226" y="876" text-anchor="middle">Each environment independently</text>
+          <text font-size="11" fill="#8C7A6B" x="226" y="890" text-anchor="middle">versioned, deployed, and gated</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-bottom: 48px;">
+    <p style="font-size: 13px; color: var(--muted); text-align: center;">The object model, before and after</p>  </div>
+
+  <div class="container">
+    <section class="prose-section fade-in">
+      <div class="prose">
+        <p>We broke it apart. The new model is built around workspaces, which contain typed environments: production, testing, and development. Environments function like branches in Git. You clone production, make changes in development, promote through testing, and merge back. Each environment is independently versioned, deployed, and access-controlled.</p>
+        <p>The pieces that were previously locked inside a single configuration were pulled out and made into independent, shareable objects. Hostnames were grouped into sets at the workspace level with shared defaults, connected to environments through configurable routes. Origins were elevated to the account level, since they're commonly shared across products. Rules were wrapped in a new object called rule sets, versionable and permissionable on their own, enabling fine-grained control over who can change what. Rule sets can be shared across an entire account, and we introduced platform-level rule sets that Akamai maintains on behalf of customers.</p>
+        <p>Every one of these structural decisions had direct UX consequences. Decomposing the monolith gave us granular permissions, but it also meant more objects to manage, so the interface had to stay contextual and connected. The Git-modeled environment system gave developers a familiar mental model while demanding that the UI surface deployment state, version history, and merge flows clearly. And shareable rule sets unlocked reuse at the cost of new questions about ownership and override behavior, questions the interface had to answer without documentation.</p>
+        <p>The APIs were crafted after the object model and the interaction design, not before. I was consulted throughout on how the experience should work, and those conversations directly shaped what the APIs exposed and how they were structured.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Workflow diagram -->
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 12px;">
+      <div style="padding: 32px 24px;">
+        <svg width="100%" viewBox="0 0 680 480" style="font-family: 'Jost', sans-serif; display: block;">
+          <defs>
+            <marker id="arr-k2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <text font-weight="600" font-size="14" fill="#2C2520" x="40" y="30">Before</text>
+          <text font-size="12" fill="#8C7A6B" x="104" y="30">Linear, all-or-nothing</text>
+
+          <line x1="80" y1="72" x2="620" y2="72" stroke="#8C7A6B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="120" cy="72" r="6" fill="#8C7A6B"/>
+          <circle cx="270" cy="72" r="6" fill="#8C7A6B"/>
+          <circle cx="420" cy="72" r="6" fill="#8C7A6B"/>
+          <circle cx="570" cy="72" r="6" fill="#8C7A6B"/>
+
+          <text font-size="12" fill="#4A3F38" x="120" y="96" text-anchor="middle">Edit property</text>
+          <text font-size="11" fill="#8C7A6B" x="120" y="110" text-anchor="middle">All pieces at once</text>
+          <text font-size="12" fill="#4A3F38" x="270" y="96" text-anchor="middle">Push everything</text>
+          <text font-size="11" fill="#8C7A6B" x="270" y="110" text-anchor="middle">to staging</text>
+          <text font-size="12" fill="#4A3F38" x="420" y="96" text-anchor="middle">Spoof traffic</text>
+          <text font-size="11" fill="#8C7A6B" x="420" y="110" text-anchor="middle">to test</text>
+          <text font-size="12" fill="#4A3F38" x="570" y="96" text-anchor="middle">Push everything</text>
+          <text font-size="11" fill="#8C7A6B" x="570" y="110" text-anchor="middle">to production</text>
+
+          <line x1="0" y1="148" x2="680" y2="148" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="4 3" opacity="0.4"/>
+
+          <text font-weight="600" font-size="14" fill="#2C2520" x="40" y="186">After</text>
+          <text font-size="12" fill="#8C7A6B" x="92" y="186">Git-style branching</text>
+
+          <text font-size="12" fill="#534AB7" x="44" y="248">Prod</text>
+          <line x1="74" y1="244" x2="640" y2="244" stroke="#534AB7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="244" r="5" fill="#534AB7"/>
+          <circle cx="600" cy="244" r="5" fill="#534AB7"/>
+          <circle cx="200" cy="244" r="3" fill="#534AB7" opacity="0.3"/>
+          <circle cx="300" cy="244" r="3" fill="#534AB7" opacity="0.3"/>
+          <circle cx="400" cy="244" r="3" fill="#534AB7" opacity="0.3"/>
+          <circle cx="500" cy="244" r="3" fill="#534AB7" opacity="0.3"/>
+
+          <text font-size="12" fill="#0F6E56" x="44" y="308">Dev</text>
+          <path d="M100 244 C120 244 120 304 140 304" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/>
+          <line x1="140" y1="304" x2="360" y2="304" stroke="#0F6E56" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="180" cy="304" r="4" fill="#0F6E56"/>
+          <circle cx="230" cy="304" r="4" fill="#0F6E56"/>
+          <circle cx="280" cy="304" r="4" fill="#0F6E56"/>
+          <circle cx="330" cy="304" r="4" fill="#0F6E56"/>
+
+          <text font-size="12" fill="#BA7517" x="44" y="368">Test</text>
+          <path d="M360 304 C380 304 380 364 400 364" fill="none" stroke="#BA7517" stroke-width="2" stroke-linecap="round"/>
+          <line x1="400" y1="364" x2="520" y2="364" stroke="#BA7517" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="430" cy="364" r="4" fill="#BA7517"/>
+          <circle cx="470" cy="364" r="4" fill="#BA7517"/>
+
+          <path d="M520 364 C540 364 580 304 600 244" fill="none" stroke="#BA7517" stroke-width="2" stroke-linecap="round"/>
+
+          <text font-size="11" fill="#8C7A6B" x="100" y="418" text-anchor="middle">Clone prod</text>
+          <line x1="100" y1="408" x2="100" y2="252" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+          <text font-size="11" fill="#8C7A6B" x="260" y="418" text-anchor="middle">Iterate in dev</text>
+          <line x1="260" y1="408" x2="260" y2="310" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+          <text font-size="11" fill="#8C7A6B" x="360" y="418" text-anchor="middle">Merge to test</text>
+          <line x1="360" y1="408" x2="360" y2="310" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+          <text font-size="11" fill="#8C7A6B" x="460" y="418" text-anchor="middle">Validate in testing</text>
+          <line x1="460" y1="408" x2="460" y2="370" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+          <text font-size="11" fill="#8C7A6B" x="600" y="418" text-anchor="middle">Merge to prod</text>
+          <line x1="600" y1="408" x2="600" y2="252" stroke="#8C7A6B" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.4"/>
+
+          <line x1="180" y1="308" x2="180" y2="438" stroke="#C4643A" stroke-width="1" stroke-dasharray="3 2"/>
+          <text font-size="11" fill="#8C7A6B" x="180" y="454" text-anchor="middle">Route live traffic via</text>
+          <text font-size="11" fill="#8C7A6B" x="180" y="468" text-anchor="middle">headers or hostnames</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-bottom: 48px;">
+    <p style="font-size: 13px; color: var(--muted); text-align: center;">How changes move through the system</p>
+  </div>
+
+  <div class="container"><hr class="tier-divider"></div>
+
+  <!-- The Approach -->
+  <div class="container">
+    <section class="fade-in">
+      <h2 class="prose-section-header" style="margin-bottom: 16px;">The approach</h2>
+      <div class="prose" style="margin-bottom: 56px;">
+        <p>The redesign was guided by a set of core principles that emerged from research, deep knowledge of the product, and years of watching where customers struggled.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Principle 1 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">01</div>
+      <h3 class="principle-title">Meet developers where they are</h3>
+      <div class="principle-text">
+        <p>Development has changed, and the tool needed to change with it. Rather than inventing something new, we modeled the core workflow after Git. Branching, versioning, and deployment concepts that developers already understand. This made the product more intuitive, but it also allowed it to align with how modern development teams already work, opening the door to automation and CI/CD integration.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 72px;">
+      <div class="browser-frame cs-hero-browser">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-address">delivery-manager.akamai.com</div>
+        </div>
+        <div class="browser-viewport">
+          <img src="../images/cdn-merge.jpg" alt="Merge environment flow with per-difference review">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Principle 2 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">02</div>
+      <h3 class="principle-title">Make everything portable</h3>
+      <div class="principle-text">
+        <p>The old design was a monolith. Want to turn on caching? You had to build a complex rule inside the everything-interface, then push the entire configuration. Updating hostnames was the same, push the whole config. It was slow and risky. We broke the object model apart so that individual pieces could be versioned, permissioned, and activated independently. Hostnames, rule sets, and settings became portable objects. Someone can now manage image caching without holding the keys to the entire configuration.</p>
+        <p>The challenge was that portability adds complexity. Where once you versioned, activated, and permissioned a single object, now there are many. So the design had to be contextual. If the system can do something for you, even from a screen you're not on, it should. Related actions get bundled together, and the goal throughout was to reduce the cost of the flexibility we were adding.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 72px;">
+      <div class="browser-frame cs-hero-browser">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-address">delivery-manager.akamai.com</div>
+        </div>
+        <div class="browser-viewport">
+          <img src="../images/cdn-hostnames.jpg" alt="Hostname sets as portable objects with routes and independent activation">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Principle 3 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">03</div>
+      <h3 class="principle-title">Day 0 is the same as Day 100</h3>
+      <div class="principle-text">
+        <p>The old product had onboarding wizards and specialized setup flows. They walked new users through initial configuration step by step. The problem was, when those users needed to edit something or do it again later, they had no idea how. The wizard had done it for them. They never learned the actual interface. Our approach was to onboard users in the same place they'll work every day. Teach while you help. Don't build a separate experience that becomes a crutch.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 72px;"><div class="cs-image" style="height: 493px;">
+      <img src="../images/cdn-03-day0.jpg" alt="Onboarding in primary interface" style="transform: translate(-18px, -1px) scale(0.49);">
+    </div>
+    </div>
+  </div>
+
+  <!-- Principle 4 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">04</div>
+      <h3 class="principle-title">Be opinionated</h3>
+      <div class="principle-text">
+        <p>Nobody uses the full product. Not even most people inside Akamai. The engineering instinct in infrastructure software is to give users full power and get out of the way. They're experts, they know what they need, don't constrain them. That was the philosophy behind Property Manager for years, and it produced a product that was powerful but left most users unsure where to start. So instead of just handing users the toolbox, the product should surface what Akamai already knows. This showed up across the entire experience: curated libraries of generated rule configurations, recommended settings, contextual tutorialization, an action item panel suggesting what to do next. The goal was to help them build, not just hand them the tools.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 72px;">
+      <div class="cs-image-plain">
+        <img src="../images/cdn-04-opinionated-new.jpg" alt="Platform rule sets: curated, pre-configured configurations by use case and language" style="width: 100%; height: auto; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Principle 5 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">05</div>
+      <h3 class="principle-title">Speak their language, not ours</h3>
+      <div class="principle-text">
+        <p>Customers don't care about Akamai's internal structure, team organization, or proprietary terminology. The experience shouldn't be shaped by how things are built behind the scenes. We shifted to the language developers actually use and organized features around how customers think about their work, not around which business unit owns the code. The most visible example is the product name itself. "Property" was Akamai's word for a delivery configuration. Long-time customers learned to think in those terms, but it was learned vocabulary, not intuitive language. Wherever terminology had grown out of internal convention rather than customer understanding, we replaced it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in" style="margin-bottom: 72px;"><div class="cs-image" style="height: 596px;">
+      <img src="../images/cdn-05-language.jpg" alt="Language and terminology" style="transform: translate(-11px, -138px) scale(0.69);">
+    </div>
+    </div>
+  </div>
+
+  <!-- Principle 6 -->
+  <div class="container">
+    <div class="principle fade-in">
+      <div class="principle-number">06</div>
+      <h3 class="principle-title">Absorb the complexity</h3>
+      <div class="principle-text">
+        <p>CDN configurations aren't typical enterprise complexity. A single delivery configuration can contain hundreds of nested rules, each with its own match criteria and behaviors, and a single misconfiguration can affect live traffic for millions of users. You can't actually simplify that. But you can design layers that absorb it, so the customer only encounters the complexity they need for what they're trying to do.</p>
+        <p>Turning on caching in Property Manager meant creating a rule set, adding a rule, adding match criteria, adding a caching behavior, and setting its value. That's still what the system requires under the hood, and customers who need complex behaviors or custom logic can still build rule structures directly. But for common tasks, it doesn't have to be the customer's job. We built a settings panel, which isn't a revolutionary concept, but that's exactly the point. Behind the scenes it generates full rule configurations, but on the surface it's just toggles, dropdowns, and simple components.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <div class="cs-image-wrap fade-in"><div class="cs-image" style="height: 447px;">
+      <img src="../images/cdn-06-simplify.jpg" alt="Simplified settings panel" style="transform: translate(-2px, -28px) scale(0.49);">
+    </div>
+    </div>
+  </div>
+
+  <!-- Scope bridge -->
+  <div class="container"><hr class="tier-divider"></div>
+
+  <div class="container">
+    <section class="prose-section fade-in">
+      <h2 class="prose-section-header">The full picture</h2>
+      <div class="prose">
+        <p>These are six of the principles that shaped the redesign, but they're a fraction of the full picture. The project spans dozens of workflows across the entire platform, touching everything from a complex rule tree builder and permissions models to multi-environment orchestration, API documentation, error handling, integration across dozens of other Akamai products, and migration paths for existing customers. Each of those areas involved its own set of design challenges and decisions. What's shown here is a curated view of the thinking.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Outcome -->
+  <div class="container">
+    <section class="prose-section fade-in" style="margin-top: 80px;">
+      <h2 class="prose-section-header">Where it stands</h2>
+      <div class="prose">
+        <p>The redesign is currently in preparation for its first beta release in mid-2026, with full general availability targeted for early 2027. Design work on the second phase of the beta is underway in parallel.</p>
+        <p>One piece of the redesign has already shipped into the existing product: a reworked activation experience. We changed the progress bar to resolve at footprint activation, the moment a customer's configuration is actually serving live traffic, rather than tracking the full network rollout. We also replaced the generic ten-minute estimate with ETAs that reflect actual platform timing. Two changes to messaging, no changes to the underlying infrastructure. Users who felt activation took over ten minutes dropped from 49% to 29%. Positive sentiment on activation speed grew from 54% to 65%. The change didn't make the system faster. It made the system honest about what was happening and when, and users responded to that.</p>
+        <p>In road show presentations to 20 large enterprise accounts, the response to the full redesign was equally clear. Customer satisfaction shifted from 35% positive to 88% positive. Negative sentiment dropped from 41% to zero. When asked which aspects of the new experience mattered most, the structural changes ranked highest: object modularity, rapid development and testing, and improved activation times. That ordering validated the core premise of the project. The most impactful thing we redesigned was the system underneath the interface, not the interface itself.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Navigation -->
+  <div class="container">
+    <nav class="project-nav fade-in">
+      <a href="mobile-game.html" class="project-nav-item project-nav-prev">
+        <span class="project-nav-label">Previous</span>
+        <span class="project-nav-title">Mobile Game UI</span>
+      </a>
+      <a href="smart-home.html" class="project-nav-item project-nav-next">
+        <span class="project-nav-label">Next</span>
+        <span class="project-nav-title">Smart Home Dashboard</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    /* Scale the prototype iframe so it always renders at a desktop viewport */
+    const PROTO_W = 1440;
+    const PROTO_H = 900;
+
+    function scaleProto() {
+      const viewport = document.getElementById('cdnProtoViewport');
+      const frame = document.getElementById('cdnProtoFrame');
+      if (!viewport || !frame) return;
+      const scale = viewport.clientWidth / PROTO_W;
+      frame.style.width = PROTO_W + 'px';
+      frame.style.height = PROTO_H + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+      viewport.style.height = (PROTO_H * scale) + 'px';
+    }
+
+    window.addEventListener('resize', scaleProto);
+    scaleProto();
+  </script>
+
+</body>
+</html>
